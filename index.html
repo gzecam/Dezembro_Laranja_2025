@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dezembro Laranja 2024 - Conscientização Câncer de Pele</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff8a00 0%, #ffb347 50%, #ffcc80 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animação de partículas flutuantes */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-100vh) translateX(50px) scale(1.5);
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.3;
+            }
+        }
+
+        header {
+            position: relative;
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8a00 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .header-sun {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ff9800 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 235, 59, 0.8);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 60px rgba(255, 235, 59, 0.8);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 100px rgba(255, 235, 59, 1);
+            }
+        }
+
+        .header-rays {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .ray {
+            position: absolute;
+            width: 3px;
+            height: 80px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.8), transparent);
+            top: 50px;
+            right: 80px;
+            transform-origin: center bottom;
+            animation: rotate 4s linear infinite;
+        }
+
+        .ray:nth-child(2) { animation-delay: -1s; }
+        .ray:nth-child(3) { animation-delay: -2s; }
+        .ray:nth-child(4) { animation-delay: -3s; }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .alert-box {
+            background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 87, 34, 0.4);
+            animation: slideIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .alert-box::before {
+            content: '⚠️';
+            font-size: 4em;
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            opacity: 0.1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-box h2 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+
+        .alert-box p {
+            font-size: 1.3em;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: popIn 0.6s ease-out backwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 45px rgba(255, 138, 0, 0.4);
+        }
+
+        .stat-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ff6b00;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .chart-container h2 {
+            color: #ff6b00;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .info-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .info-section h2 {
+            color: #ff6b00;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            border-left: 6px solid #ff6b00;
+            padding-left: 20px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .type-card {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe0b2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #ff8a00;
+            transition: transform 0.3s;
+        }
+
+        .type-card:hover {
+            transform: translateX(10px);
+        }
+
+        .type-card h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .prevention-list {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .prevention-list h3 {
+            color: #1976d2;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .prevention-list ul {
+            list-style: none;
+        }
+
+        .prevention-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            font-size: 1.1em;
+        }
+
+        .prevention-list li:hover {
+            transform: translateX(10px);
+            background: #e1f5fe;
+        }
+
+        .prevention-list li::before {
+            content: '✓';
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        .interactive-quiz {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .interactive-quiz h2 {
+            color: #e65100;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .quiz-options {
+            margin-top: 20px;
+        }
+
+        .quiz-option {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: #ffe0b2;
+            transform: translateX(10px);
+        }
+
+        .quiz-option.correct {
+            background: #c8e6c9;
+            border-color: #4caf50;
+        }
+
+        .quiz-option.incorrect {
+            background: #ffcdd2;
+            border-color: #f44336;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8a00 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.6);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8a00 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <header>
+        <div class="header-sun"></div>
+        <div class="header-rays">
+            <div class="ray"></div>
+            <div class="ray"></div>
+            <div class="ray"></div>
+            <div class="ray"></div>
+        </div>
+        <h1>🍊 DEZEMBRO LARANJA 2024</h1>
+        <p class="subtitle">Campanha de Conscientização sobre o Câncer de Pele</p>
+        <p class="subtitle">Proteger a pele é proteger a saúde!</p>
+    </header>
+
+    <div class="container">
+        <div class="alert-box">
+            <h2>⚠️ ALERTA IMPORTANTE!</h2>
+            <p><strong>220.490 novos casos</strong> de câncer de pele são esperados por ano no Brasil (2023-2025)</p>
+            <p style="margin-top: 15px;">O câncer de pele representa <strong>33%</strong> de todos os diagnósticos de câncer no país!</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-number">68.244</div>
+                <div class="stat-label">Casos confirmados em 2023</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-number">57%</div>
+                <div class="stat-label">Aumento entre 2020-2023</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-number">90%</div>
+                <div class="stat-label">Taxa de cura com detecção precoce</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-number">10-16h</div>
+                <div class="stat-label">Horário crítico de exposição solar</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>📊 Evolução dos Casos de Câncer de Pele no Brasil (2015-2023)</h2>
+            <canvas id="casesChart"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h2>🗺️ Distribuição Regional dos Casos (2018-2023)</h2>
+            <canvas id="regionChart"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h2>👥 Distribuição por Faixa Etária</h2>
+            <canvas id="ageChart"></canvas>
+        </div>
+
+        <div class="info-section">
+            <h2>🔍 Tipos de Câncer de Pele</h2>
+            <div class="types-grid">
+                <div class="type-card">
+                    <h3>Carcinoma Basocelular</h3>
+                    <p><strong>Mais comum (70% dos casos)</strong></p>
+                    <p>Aparece em regiões como rosto, orelhas, pescoço, ombros e costas. Tem baixa letalidade e pode ser curado com detecção precoce.</p>
+                </div>
+                <div class="type-card">
+                    <h3>Carcinoma Escamoso</h3>
+                    <p><strong>25% dos casos</strong></p>
+                    <p>Pode aparecer em qualquer parte do corpo, tem coloração avermelhada e pode parecer uma verruga ou ferida que não cicatriza.</p>
+                </div>
+                <div class="type-card">
+                    <h3>Melanoma</h3>
+                    <p><strong>Mais agressivo (5% dos casos)</strong></p>
+                    <p>Menos frequente, mas com maior índice de mortalidade. Aparece como pinta ou sinal que muda de cor, formato ou tamanho. <strong>90% de cura com detecção precoce!</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="prevention-list">
+            <h3>🛡️ Medidas de Proteção Essenciais</h3>
+            <ul>
+                <li><strong>Use protetor solar diariamente</strong> com FPS 30 ou superior, reaplicando a cada 3 horas</li>
+                <li><strong>Evite exposição solar entre 10h e 16h</strong> - período de maior incidência de raios UV</li>
+                <li><strong>Use roupas com proteção UV</strong> - camisas, chapéus de abas largas e óculos de sol</li>
+                <li><strong>Procure sombra</strong> sempre que possível durante atividades ao ar livre</li>
+                <li><strong>Observe sua pele regularmente</strong> - procure pintas ou manchas suspeitas</li>
+                <li><strong>Consulte um dermatologista anualmente</strong> para exame completo da pele</li>
+                <li><strong>Proteja bebês e crianças</strong> - a pele deles é mais sensível</li>
+                <li><strong>Trabalhadores expostos ao sol</strong> devem redobrar os cuidados</li>
+            </ul>
+        </div>
+
+        <div class="interactive-quiz">
+            <h2>🎯 Teste Seus Conhecimentos!</h2>
+            <div class="quiz-question" id="question1">
+                <h3>1. Qual é a taxa de cura do melanoma quando detectado precocemente?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">50%</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">70%</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">90%</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">60%</div>
+                </div>
+            </div>
+            <div class="quiz-question" id="question2">
+                <h3>2. Qual horário você deve EVITAR exposição solar direta?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">8h às 10h</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">10h às 16h</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">16h às 18h</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">6h às 8h</div>
+                </div>
+            </div>
+            <div class="quiz-question" id="question3">
+                <h3>3. De quanto em quanto tempo você deve reaplicar o protetor solar?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">1 hora</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">2 horas</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">3 horas</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">4 horas</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>🚨 Sinais de Alerta - Regra ABCDE</h2>
+            <div class="types-grid">
+                <div class="type-card">
+                    <h3>A - Assimetria</h3>
+                    <p>Uma metade da pinta é diferente da outra</p>
+                </div>
+                <div class="type-card">
+                    <h3>B - Bordas Irregulares</h3>
+                    <p>Contorno mal definido, irregular ou borrado</p>
+                </div>
+                <div class="type-card">
+                    <h3>C - Cor</h3>
+                    <p>Várias cores na mesma lesão ou mudança de cor</p>
+                </div>
+                <div class="type-card">
+                    <h3>D - Diâmetro</h3>
+                    <p>Maior que 6mm (tamanho de uma borracha de lápis)</p>
+                </div>
+                <div class="type-card">
+                    <h3>E - Evolução</h3>
+                    <p>Mudanças em tamanho, forma ou cor ao longo do tempo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>💙 Cuide da sua pele!</h3>
+        <p style="font-size: 1.2em; margin-top: 15px;">A prevenção e o diagnóstico precoce salvam vidas.</p>
+        <p style="margin-top: 20px;">Compartilhe esta informação e ajude a conscientizar mais pessoas!</p>
+        <p style="margin-top: 30px; opacity: 0.8;">CIPA - Dezembro Laranja 2024 | Dados: INCA e Ministério da Saúde</p>
+    </div>
+
+    <script>
+        // Criar partículas flutuantes
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Gráfico de evolução dos casos
+        const casesCtx = document.getElementById('casesChart').getContext('2d');
+        new Chart(casesCtx, {
+            type: 'line',
+            data: {
+                labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+                datasets: [{
+                    label: 'Casos Confirmados',
+                    data: [38500, 41200, 44800, 43500, 45600, 43400, 52300, 61200, 68244],
+                    borderColor: '#ff6b00',
+                    backgroundColor: 'rgba(255, 107, 0, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            font: { size: 14 }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('pt-BR');
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Gráfico de distribuição regional
+        const regionCtx = document.getElementById('regionChart').getContext('2d');
+        new Chart(regionCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Sudeste', 'Sul', 'Nordeste', 'Centro-Oeste', 'Norte'],
+                datasets: [{
+                    label: 'Número de Casos (2018-2023)',
+                    data: [145000, 95000, 52000, 22000, 13439],
+                    backgroundColor: [
+                        'rgba(255, 107, 0, 0.8)',
+                        'rgba(255, 138, 0, 0.8)',
+                        'rgba(255, 179, 71, 0.8)',
+                        'rgba(255, 204, 128, 0.8)',
+                        'rgba(255, 224, 178, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgb(255, 107, 0)',
+                        'rgb(255, 138, 0)',
+                        'rgb(255, 179, 71)',
+                        'rgb(255, 204, 128)',
+                        'rgb(255, 224, 178)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('pt-BR');
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Gráfico de faixa etária
+        const ageCtx = document.getElementById('ageChart').getContext('2d');
+        new Chart(ageCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['70-79 anos', '60-69 anos', '80+ anos', '50-59 anos', 'Outros'],
+                datasets: [{
+                    data: [26.99, 22.5, 18.2, 15.8, 16.51],
+                    backgroundColor: [
+                        'rgba(255, 107, 0, 0.9)',
+                        'rgba(255, 138, 0, 0.8)',
+                        'rgba(255, 179, 71, 0.8)',
+                        'rgba(255, 204, 128, 0.8)',
+                        'rgba(255, 224, 178, 0.8)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: { size: 14 }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.parsed.toFixed(1) + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Função do quiz
+        function checkAnswer(element, isCorrect) {
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                if (opt === element) {
+                    if (isCorrect) {
+                        opt.classList.add('correct');
+                        opt.innerHTML += ' ✓ Correto!';
+                    } else {
+                        opt.classList.add('incorrect');
+                        opt.innerHTML += ' ✗ Incorreto';
+                    }
+                } else if (isCorrect === false && opt.onclick.toString().includes('true')) {
+                    opt.classList.add('correct');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
